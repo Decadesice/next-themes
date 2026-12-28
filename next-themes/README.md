@@ -1,4 +1,46 @@
-# next-themes ![next-themes minzip package size](https://img.shields.io/bundlephobia/minzip/next-themes) [![Version](https://img.shields.io/npm/v/next-themes.svg?colorB=green)](https://www.npmjs.com/package/next-themes)
+# next-themes · 0.4 maintenance
+
+This is an unofficial maintenance branch of [Paco Coursey's next-themes](https://github.com/pacocoursey/next-themes), based on [v0.4.6](https://github.com/pacocoursey/next-themes/releases/tag/v0.4.6). The [MIT license](https://github.com/Decadesice/next-themes/blob/maintenance/0.4/license.md) and original attribution are preserved.
+
+## What changed
+
+- [opanda01's React 19 fix](https://github.com/pacocoursey/next-themes/pull/407) keeps the initial server script executable and makes scripts created by client renders inert. An explicit `scriptProps.type` still wins.
+- [Decadesice's stored theme fix](https://github.com/pacocoursey/next-themes/pull/408) falls back to the configured default when a stored theme would create an invalid class token. This covers the first paint and changes in another tab. It leaves storage untouched and still accepts valid mapped class names and data-only themes.
+
+Keep fixes small and reproducible. Check existing upstream discussions first, credit the original contributors, and offer generally useful changes upstream. When a new upstream release contains a fix, rerun its regression tests against that release and drop the corresponding backport when updating the base. The fork's `main` tracks upstream. Changes for this line belong on `maintenance/0.4`.
+
+## Test and pack locally
+
+Use Node.js 22 and pnpm 9.15.9. From this branch at the repository root, run
+
+```sh
+pnpm install --frozen-lockfile
+pnpm --filter next-themes exec tsc --noEmit
+pnpm test
+pnpm --filter next-themes build
+pnpm exec playwright install --with-deps --only-shell chromium
+pnpm test:e2e
+(cd next-themes && npm pack --ignore-scripts)
+```
+
+The package is private and has no npm release. To try it in an isolated app, copy `next-themes/next-themes-0.4.6-maint.0.tgz` into the app root. For pnpm, merge these entries into the app's `package.json` and run `pnpm install`. The override keeps the provider and hooks on one copy even when a UI library also depends on `next-themes`.
+
+```json
+{
+  "dependencies": {
+    "next-themes": "file:./next-themes-0.4.6-maint.0.tgz"
+  },
+  "pnpm": {
+    "overrides": {
+      "next-themes": "file:./next-themes-0.4.6-maint.0.tgz"
+    }
+  }
+}
+```
+
+## Upstream usage guide
+
+The original example and registry install commands below refer to the upstream release.
 
 An abstraction for themes in your React app.
 
